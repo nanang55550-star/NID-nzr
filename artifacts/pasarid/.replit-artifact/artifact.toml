@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PasarID — IHSG & Kurs Real-Time"
+version = "1.0.0"
+id = "artifacts/pasarid"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25209
+
+[services.development]
+run = "pnpm --filter @workspace/pasarid run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pasarid", "run", "build" ]
+publicDir = "artifacts/pasarid/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25209"
+BASE_PATH = "/"

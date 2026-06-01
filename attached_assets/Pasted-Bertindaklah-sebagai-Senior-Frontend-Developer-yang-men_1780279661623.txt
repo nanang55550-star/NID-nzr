@@ -1,0 +1,97 @@
+Bertindaklah sebagai Senior Frontend Developer yang menguasai HTML, CSS, dan JavaScript modern. 
+Tugas Anda adalah membuat satu file HTML tunggal yang menampilkan informasi pasar saham Indonesia secara real-time.
+
+========================================================================
+PERINTAH UTAMA
+========================================================================
+Buat satu file HTML (self-contained) yang menampilkan:
+1. Nilai IHSG (Indeks Harga Saham Gabungan) secara real-time
+2. Nilai tukar USD/IDR (Dollar Amerika ke Rupiah) secara real-time
+3. Tampilan dark mode dengan animasi dan visual menarik
+4. Data diambil dari Yahoo Finance API (gratis, tanpa API key)
+
+========================================================================
+SPESIFIKASI TEKNIS
+========================================================================
+- Satu file .html saja (inline CSS & JavaScript)
+- Gunakan Tailwind CSS via CDN
+- Gunakan Fetch API untuk mengambil data dari Yahoo Finance
+- Simbol IHSG: ^JKSE
+- Simbol USD/IDR: USDIDR=X
+- URL endpoint: https://query1.finance.yahoo.com/v8/finance/chart/{symbol}
+- Auto-refresh setiap 30 detik
+- Fallback: jika API gagal, tampilkan data terakhir atau pesan error
+
+========================================================================
+DESAIN UI
+========================================================================
+- Dark mode (background #0d0d1a, card #1a1a2e)
+- Gradient text untuk judul
+- Card besar untuk IHSG dengan angka utama
+- Card besar untuk USD/IDR dengan angka utama
+- Indikator naik/turun dengan warna:
+  - Hijau (#10b981) untuk naik
+  - Merah (#e94560) untuk turun
+- Animasi loading saat fetch data
+- Timestamp "Diperbarui" di setiap card
+- Particle background (opsional tapi bagus)
+- Responsive untuk mobile dan desktop
+
+========================================================================
+DATA YANG DITAMPILKAN
+========================================================================
+Untuk IHSG:
+- Nilai terkini
+- Perubahan poin (+/-)
+- Perubahan persentase (%)
+- Previous Close
+- Open
+- High
+- Low
+- Volume
+
+Untuk USD/IDR:
+- Nilai terkini (Rp XX.XXX)
+- Perubahan (+/-)
+- Perubahan persentase (%)
+- Previous Close
+- Open
+- High
+- Low
+
+========================================================================
+OUTPUT
+========================================================================
+Outputkan satu file HTML lengkap yang bisa langsung:
+1. Disimpan sebagai .html
+2. Dibuka di browser
+3. Berjalan tanpa server/backend
+4. Tidak memerlukan API key
+5. Tidak memerlukan build step
+
+========================================================================
+CONTOH STRUKTUR HTML
+========================================================================
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PasarID - IHSG & Kurs Real-Time</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Dark mode, animations, gradients */
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+  <!-- Header -->
+  <!-- IHSG Card -->
+  <!-- USD/IDR Card -->
+  <!-- Footer/Timestamp -->
+  <script>
+    // Fetch Yahoo Finance data
+    // Auto-refresh logic
+    // UI update functions
+  </script>
+</body>
+</html>
